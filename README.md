@@ -1,9 +1,5 @@
 # Frontend Project 2 - Responsive Web Layout
 
-**Name:** Chanakya  
-**Email:** work.chanakya433@gmail.com  
-**Program:** DecodeLabs Frontend Development Training (Batch 2026)
-
 ## About the Project
 This is a responsive personal portfolio / practice webpage built with plain HTML and CSS (no JavaScript or external CSS frameworks).
 
@@ -29,6 +25,3 @@ project2-responsive-layout/
     event-preview.svg
 ```
 
-## How to Run
-Just unzip the folder and open `index.html` in Chrome, Edge, or Firefox.  
-I tested the layout using Chrome DevTools on phone (375px), tablet (768px), and laptop screens.
