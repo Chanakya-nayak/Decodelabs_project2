@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" width="400" height="220">
+  <rect width="400" height="220" fill="#eaeff2"/>
+  <rect x="125" y="18" width="150" height="184" rx="8" fill="#2d3748"/>
+  <rect x="137" y="30" width="126" height="36" rx="4" fill="#d9e8dc"/>
+  <text x="253" y="55" text-anchor="end" font-family="Courier New, monospace" font-size="18" fill="#1a202c">1,248</text>
+  <rect x="137" y="78" width="27" height="24" rx="3" fill="#4a5568"/>
+  <rect x="170" y="78" width="27" height="24" rx="3" fill="#4a5568"/>
+  <rect x="203" y="78" width="27" height="24" rx="3" fill="#4a5568"/>
+  <rect x="236" y="78" width="27" height="24" rx="3" fill="#dd6b20"/>
+  <rect x="137" y="108" width="27" height="24" rx="3" fill="#4a5568"/>
+  <rect x="170" y="108" width="27" height="24" rx="3" fill="#4a5568"/>
+  <rect x="203" y="108" width="27" height="24" rx="3" fill="#4a5568"/>
+  <rect x="236" y="108" width="27" height="24" rx="3" fill="#dd6b20"/>
+  <rect x="137" y="138" width="27" height="24" rx="3" fill="#4a5568"/>
+  <rect x="170" y="138" width="27" height="24" rx="3" fill="#4a5568"/>
+  <rect x="203" y="138" width="27" height="24" rx="3" fill="#4a5568"/>
+  <rect x="236" y="138" width="27" height="54" rx="3" fill="#2b6cb0"/>
+  <rect x="137" y="168" width="60" height="24" rx="3" fill="#4a5568"/>
+  <rect x="203" y="168" width="27" height="24" rx="3" fill="#4a5568"/>
+</svg>
