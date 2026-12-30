@@ -1,0 +1,616 @@
+/* Base reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f6f8;
+  /* background-color: #eef2f5; */
+  color: #222222;
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: #2b6cb0;
+}
+
+code {
+  font-family: 'Courier New', Courier, monospace;
+  background-color: #e9eff5;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+
+/* Macro Layout - Mobile First (CSS Grid) */
+.page-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "header"
+    "main"
+    "sidebar"
+    "footer";
+  min-height: 100vh;
+}
+
+/* Header and Navigation */
+.top-header {
+  grid-area: header;
+  background-color: #1e3a5f;
+  color: #ffffff;
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 3px solid #2b6cb0;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.65rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand-name {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.brand-name span {
+  color: #90cdf4;
+  font-weight: 400;
+}
+
+/* Hide desktop links on small screens */
+.desktop-nav {
+  display: none;
+  gap: 0.5rem;
+}
+
+.desktop-nav a {
+  color: #edf2f7;
+  text-decoration: none;
+  padding: 0.6rem 0.9rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+.desktop-nav a:hover,
+.desktop-nav a:focus-visible {
+  background-color: #2b4f7e;
+  outline: 2px solid #90cdf4;
+  outline-offset: -2px;
+}
+
+/* Hamburger Button - keeping touch target atleast 44x44px */
+.menu-toggle {
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 5px;
+  font-size: 1.4rem;
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Native Popover Drawer (No JS) */
+#mobile-nav {
+  width: 78%;
+  max-width: 280px;
+  height: 100%;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: none;
+  background-color: #162c47;
+  color: #ffffff;
+}
+
+#mobile-nav::backdrop {
+  background-color: rgba(15, 23, 42, 0.6);
+}
+
+.popover-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.1rem;
+}
+
+.popover-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  padding-bottom: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.popover-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.close-btn {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  font-size: 1.5rem;
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.mobile-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.mobile-links a {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.7rem 0.85rem;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.mobile-links a:hover {
+  background-color: #2b6cb0;
+}
+
+.mobile-email {
+  margin-top: auto;
+  font-size: 0.82rem;
+  color: #cbd5e0;
+  word-break: break-all;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Main content area */
+.main-area {
+  grid-area: main;
+  padding: 1.1rem;
+}
+
+.content-wrap {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+/* Intro banner */
+.intro-banner {
+  background-color: #ffffff;
+  border: 1px solid #d9e1e8;
+  border-left: 5px solid #2b6cb0;
+  border-radius: 6px;
+  padding: 1.4rem 1.25rem;
+  margin-bottom: 1.6rem;
+}
+
+.tag-line {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #2b6cb0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.4rem;
+}
+
+/* Fluid typography with clamp() */
+.intro-banner h1 {
+  font-size: clamp(1.5rem, 4vw, 2.3rem);
+  line-height: 1.25;
+  color: #1a2b3c;
+  margin-bottom: 0.85rem;
+}
+
+.intro-banner p {
+  font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+  color: #444444;
+  max-width: 65ch;
+}
+
+.intro-actions {
+  margin-top: 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Buttons with accessible 44px touch target */
+.btn-primary,
+.btn-outline,
+.card-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.6rem 1.2rem;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: #2b6cb0;
+  color: #ffffff;
+  border: 1px solid #2b6cb0;
+}
+
+.btn-primary:hover {
+  background-color: #1e4e8c;
+}
+
+.btn-outline {
+  background-color: #ffffff;
+  color: #1e3a5f;
+  border: 1px solid #1e3a5f;
+}
+
+.btn-outline:hover {
+  background-color: #eaf1f8;
+}
+
+/* Sections */
+.section-block {
+  margin-bottom: 2rem;
+}
+
+.section-head {
+  margin-bottom: 1rem;
+}
+
+.section-head h2 {
+  font-size: clamp(1.25rem, 2.8vw, 1.65rem);
+  color: #1a2b3c;
+  margin-bottom: 0.25rem;
+}
+
+.section-head p {
+  color: #555555;
+  font-size: 0.95rem;
+}
+
+/* Responsive Card Grid using auto-fit + minmax */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+/* Flexbox inside each card so button stays aligned at bottom */
+.project-card {
+  background-color: #ffffff;
+  border: 1px solid #d9e1e8;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-img {
+  width: 100%;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.card-body {
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-body h3 {
+  font-size: 1.08rem;
+  color: #1e3a5f;
+  margin-bottom: 0.45rem;
+}
+
+.card-body p {
+  font-size: 0.92rem;
+  color: #4a5568;
+  margin-bottom: 1rem;
+  flex-grow: 1;
+}
+
+.card-btn {
+  background-color: #edf2f7;
+  color: #1e3a5f;
+  border: 1px solid #cbd5e0;
+  align-self: flex-start;
+  font-size: 0.9rem;
+}
+
+.card-btn:hover {
+  background-color: #dbe7f3;
+}
+
+/* Notes cards */
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.note-item {
+  background-color: #ffffff;
+  border: 1px solid #d9e1e8;
+  border-radius: 6px;
+  padding: 1rem 1.15rem;
+}
+
+.note-item h3 {
+  font-size: 1.05rem;
+  color: #1e3a5f;
+  margin-bottom: 0.35rem;
+}
+
+.note-item p {
+  font-size: 0.94rem;
+  color: #444444;
+}
+
+/* Contact form */
+.contact-box {
+  background-color: #ffffff;
+  border: 1px solid #d9e1e8;
+  border-radius: 6px;
+  padding: 1.25rem;
+}
+
+.contact-form {
+  margin-top: 1rem;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.95rem;
+  flex: 1;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  color: #2d3748;
+}
+
+.form-group input,
+.form-group textarea {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.65rem 0.75rem;
+  min-height: 44px;
+  border: 1px solid #bcc8d4;
+  border-radius: 4px;
+  background-color: #fcfdfe;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: 2px solid #2b6cb0;
+  border-color: #2b6cb0;
+}
+
+/* Sidebar */
+.side-panel {
+  grid-area: sidebar;
+  background-color: #ffffff;
+  border-top: 1px solid #d9e1e8;
+  padding: 1.25rem 1.1rem;
+}
+
+.profile-box {
+  text-align: left;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e5ebf1;
+  margin-bottom: 1.1rem;
+}
+
+.avatar-circle {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background-color: #1e3a5f;
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.65rem;
+}
+
+.profile-box h2 {
+  font-size: 1.2rem;
+  color: #1a2b3c;
+}
+
+.role-text {
+  font-size: 0.88rem;
+  color: #2b6cb0;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.small-bio {
+  font-size: 0.9rem;
+  color: #555555;
+}
+
+.side-block {
+  margin-bottom: 1.25rem;
+}
+
+.side-block h3 {
+  font-size: 0.98rem;
+  color: #1e3a5f;
+  margin-bottom: 0.6rem;
+}
+
+.skill-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.skill-tags li {
+  background-color: #edf2f7;
+  color: #2d3748;
+  font-size: 0.84rem;
+  padding: 5px 10px;
+  border-radius: 4px;
+  border: 1px solid #d9e1e8;
+}
+
+.info-list {
+  list-style: none;
+  font-size: 0.88rem;
+  color: #444444;
+}
+
+.info-list li {
+  margin-bottom: 0.45rem;
+  word-break: break-word;
+}
+
+/* Footer */
+.site-footer {
+  grid-area: footer;
+  background-color: #1a2b3c;
+  color: #cbd5e0;
+  padding: 1.1rem;
+  font-size: 0.9rem;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  align-items: center;
+  text-align: center;
+}
+
+.site-footer a {
+  color: #90cdf4;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+
+/* ======================================
+   Tablet Breakpoint (min-width: 768px)
+   ====================================== */
+@media (min-width: 768px) {
+  .menu-toggle {
+    display: none;
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+  }
+
+  .main-area {
+    padding: 1.6rem 1.8rem;
+  }
+
+  .intro-banner {
+    padding: 1.8rem;
+  }
+
+  .form-row {
+    flex-direction: row;
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+/* ======================================
+   Desktop Breakpoint (min-width: 1024px)
+   Grid switches to Sidebar + Main layout
+   ====================================== */
+@media (min-width: 1024px) {
+  .page-grid {
+    grid-template-columns: 270px 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "header header"
+      "sidebar main"
+      "footer footer";
+  }
+
+  .side-panel {
+    border-top: none;
+    border-right: 1px solid #d9e1e8;
+    padding: 1.6rem 1.35rem;
+  }
+
+  .main-area {
+    padding: 2rem 2.2rem;
+  }
+
+  /* tried 3 columns here but auto-fit already handles it fine */
+  .project-grid {
+    gap: 22px;
+  }
+}
+
+/* TODO: maybe add dark mode later when I practice prefers-color-scheme */
